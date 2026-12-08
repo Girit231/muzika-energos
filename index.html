@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0910">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Энергос">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+<title>МУЗИКА ЭНЕРГОС</title>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div><div class="eyebrow">ТВОЯ МУЗЫКА · ТВОЯ ЭНЕРГИЯ</div><h1>МУЗИКА <span>ЭНЕРГОС</span></h1></div>
+    <div class="logo">♫</div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-glow"></div>
+    <div class="hero-copy"><span class="pill">ЛИЧНАЯ МУЗЫКАЛЬНАЯ БИБЛИОТЕКА</span>
+      <h2>Звучит<br>по-твоему.</h2>
+      <p>Добавляй любимые треки и слушай их офлайн.</p>
+      <button id="addHero" class="primary">＋ Добавить музыку</button>
+    </div>
+    <div class="hero-disc"><div class="disc-center">Э</div></div>
+  </section>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="library">Моя музыка</button>
+    <button class="tab" data-tab="favorites">Избранное</button>
+  </nav>
+
+  <section class="library-head">
+    <div><h3 id="sectionTitle">Моя музыка</h3><p id="trackCount">Пока пусто — добавь первый трек</p></div>
+    <label class="import-small">＋ Импорт<input id="fileInput" type="file" accept="audio/*,.mp3,.m4a,.aac,.wav,.flac,.ogg" multiple hidden></label>
+  </section>
+
+  <section id="empty" class="empty">
+    <div class="empty-icon">♫</div><h3>Здесь будет твоя музыка</h3>
+    <p>Сохрани аудиофайл из Telegram в приложение «Файлы», затем добавь его сюда.</p>
+    <button id="addEmpty" class="outline">Выбрать аудиофайлы</button>
+  </section>
+  <ul id="trackList" class="track-list"></ul>
+
+  <section class="player">
+    <div class="player-top"><span class="now">СЕЙЧАС ИГРАЕТ</span><button id="favoriteCurrent" class="heart" aria-label="В избранное">♡</button></div>
+    <div class="playing-row">
+      <div class="cover" id="cover">♫</div>
+      <div class="playing-meta"><strong id="currentTitle">Выбери композицию</strong><span id="currentArtist">Твоя библиотека</span></div>
+      <span class="offline-dot" title="Файл хранится на устройстве"></span>
+    </div>
+    <audio id="audio" preload="metadata"></audio>
+    <div class="timeline"><span id="currentTime">0:00</span><input id="seek" type="range" min="0" max="1000" value="0"><span id="duration">0:00</span></div>
+    <div class="controls">
+      <button id="shuffle" class="sub-control" aria-label="Перемешать">⤨</button>
+      <button id="prev" aria-label="Предыдущий">Ⅱ◀</button>
+      <button id="play" class="play-button" aria-label="Воспроизвести">▶</button>
+      <button id="next" aria-label="Следующий">▶Ⅱ</button>
+      <button id="repeat" class="sub-control" aria-label="Повтор">↻</button>
+    </div>
+    <div class="player-foot"><span>НА ЭТОМ УСТРОЙСТВЕ</span><span id="storageStatus">Офлайн-библиотека</span></div>
+  </section>
+  <footer>МУЗИКА ЭНЕРГОС <span>•</span> ТВОЯ МУЗЫКА ВСЕГДА С ТОБОЙ</footer>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body></html>
